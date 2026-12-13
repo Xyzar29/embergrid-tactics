@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERGRID — Lanterns Against the Ash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>EMBERGRID</h1>
+        <p>Lanterns against the ash</p>
+      </div>
+    </div>
+    <div id="objective-pill">
+      <span id="objective-label">OBJECTIVE</span>
+      <strong id="objective-text">Choose a mission</strong>
+    </div>
+    <div id="top-actions">
+      <div id="round-badge">ROUND <strong id="round-number">1</strong></div>
+      <button id="help-button" type="button" title="Help (H)">? Help</button>
+      <button id="sound-button" type="button" title="Sound (M)">Sound on</button>
+    </div>
+  </header>
+
+  <section id="turn-order-wrap" aria-label="Turn order">
+    <span id="turn-order-label">TURN<br>ORDER</span>
+    <ol id="turn-order"></ol>
+    <span id="phase-label">Your move</span>
+  </section>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="1152" height="864" aria-label="Tactics board"></canvas>
+      <div id="board-banner" hidden></div>
+    </section>
+
+    <aside id="side-panel">
+      <section id="unit-card">
+        <div id="unit-portrait" aria-hidden="true"></div>
+        <div id="unit-summary">
+          <p id="unit-team">LANTERN KEEPER</p>
+          <h2 id="unit-name">—</h2>
+          <p id="unit-class">Select a mission to begin</p>
+        </div>
+        <div id="unit-hp">
+          <span>HP</span>
+          <div id="hp-track"><div id="hp-fill"></div></div>
+          <strong id="hp-text">–</strong>
+        </div>
+        <div id="unit-stats"></div>
+        <p id="unit-blurb"></p>
+      </section>
+
+      <section id="action-panel">
+        <div id="ap-row"><span>ACTION POINTS</span><span id="ap-pips"></span></div>
+        <div id="action-buttons">
+          <button id="attack-button" type="button"><strong>Attack</strong><small id="attack-hint">1 · click a red target</small></button>
+          <button id="ability-button" type="button"><strong id="ability-name">Ability</strong><small id="ability-hint">2</small></button>
+          <button id="undo-button" type="button"><strong>Undo move</strong><small>U</small></button>
+          <button id="wait-button" type="button"><strong>End turn</strong><small>E · wait here</small></button>
+        </div>
+      </section>
+
+      <section id="forecast-panel">
+        <h3 id="forecast-title">Combat forecast</h3>
+        <div id="forecast-body">Blue tiles are movement. Red frames are attack range.
+          Click an enemy to preview damage before you commit.</div>
+      </section>
+
+      <section id="log-panel">
+        <h3>Battle log</h3>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="hint-bar">
+    <span><b>Mouse</b> move / target</span>
+    <span><b>WASD / arrows</b> cursor</span>
+    <span><b>Enter</b> confirm</span>
+    <span><b>1</b> attack</span>
+    <span><b>2</b> ability</span>
+    <span><b>T</b> enemy threat</span>
+    <span><b>U</b> undo</span>
+    <span><b>E</b> end turn</span>
+    <span><b>H</b> help</span>
+    <span><b>M</b> mute</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
